@@ -420,7 +420,7 @@ video::-webkit-media-controls{display:none!important}
 </article>
 <article class="film">
   <div class="fr">
-    <video data-src="https://ai.loudenim.com/videos/polaroid.mp4" poster="https://ai.loudenim.com/img/poster-polaroid.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="https://ai.loudenim.com/videos/polaroid.mp4" data-phone="https://ai.loudenim.com/videos/p/polaroid.mp4" poster="https://ai.loudenim.com/img/poster-polaroid.jpg" muted loop playsinline preload="none"></video>
     <div class="ctrl">
       <button class="cbtn pp" aria-label="Lecture / pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="track" role="slider" tabindex="0" aria-label="Progression"><div class="rail"><div class="fill"></div><div class="knob"></div></div></div>
@@ -475,7 +475,7 @@ video::-webkit-media-controls{display:none!important}
 </article>
 <article class="film">
   <div class="fr">
-    <video data-src="https://ai.loudenim.com/videos/karst.mp4" poster="https://ai.loudenim.com/img/poster-karst.jpg" muted loop playsinline preload="none"></video>
+    <video data-src="https://ai.loudenim.com/videos/karst.mp4" data-phone="https://ai.loudenim.com/videos/p/karst.mp4" poster="https://ai.loudenim.com/img/poster-karst.jpg" muted loop playsinline preload="none"></video>
     <div class="ctrl">
       <button class="cbtn pp" aria-label="Lecture / pause"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
       <div class="track" role="slider" tabindex="0" aria-label="Progression"><div class="rail"><div class="fill"></div><div class="knob"></div></div></div>
@@ -767,7 +767,9 @@ video::-webkit-media-controls{display:none!important}
     sndRaf=requestAnimationFrame(function(){ sndRaf=null; if(soundOn) syncSound(); });
   }, {passive:true});
 
-  function load(v){ if(!v.src && v.dataset.src) v.src=v.dataset.src; }
+  /* telephone : fichier 720p leger (data-phone) quand il existe, sinon le film normal */
+  var tel=window.matchMedia && matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)').matches;
+  function load(v){ if(!v.src && v.dataset.src) v.src=(tel && v.dataset.phone) || v.dataset.src; }
   function paintPP(v){ var b=v.closest('.fr').querySelector('.pp'); if(b) b.innerHTML=v.paused?ICON.play:ICON.pause; }
   function paintSnd(v){ var b=v.closest('.fr').querySelector('.snd'); if(b) b.innerHTML=soundOn?ICON.on:ICON.off; }
   function paintBar(v){
