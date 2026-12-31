@@ -162,7 +162,14 @@ label.opt.on input{accent-color:#0a0a0c}
 .opts.cards b{font-weight:500;display:block}
 .opts.cards .od{display:block;margin-top:5px;font-size:12.5px;color:var(--dim);font-weight:300;line-height:1.45}
 .opts.cards label.opt.on .od{color:rgba(10,10,12,.72)}
-@media(max-width:640px){.opts.cards{grid-template-columns:1fr}}
+/* options du film : 4 cases egales. Colonne 1 = concept / direction, colonne 2 = script / storyboard */
+.opts.cards.film{grid-template-rows:repeat(2,1fr);grid-auto-flow:column}
+.opts.cards.film label.opt{align-items:center}
+.opts.cards.film label.opt input{margin-top:0}
+.opts.cards.film .pr{margin-left:auto;font-size:14px;white-space:nowrap}
+#son .pr{white-space:nowrap}
+@media(max-width:640px){.opts.cards{grid-template-columns:1fr}
+ .opts.cards.film{grid-template-rows:none;grid-auto-rows:1fr;grid-auto-flow:row}}
 .opt .pr{color:var(--dim);font-size:12.5px}
 .opt.on .pr,.opt.on .prx{color:rgba(10,10,12,.72)}
 .opt .prv{font-weight:600;margin-left:4px}
@@ -489,7 +496,7 @@ details.more[open]>summary:before{content:'\2013'}
         </div>
         <p class="hint">Au-del&agrave; de 50&nbsp;s&nbsp;: sur devis.</p></div><div class="q"><div class="lab">Style visuel <span class="pr" style="font-weight:400">— même tarif</span></div><div class="opts" id="style"></div></div></div><div class="steps"><details class="st" id="st1"><summary><span class="n">1</span><span class="t">Le format du film</span><span class="r" id="r1">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div class="opts cards" id="base"></div><p class="hint">On ne d&eacute;crit pas ce que vous vendez, mais ce qu&rsquo;on voit &agrave; l&rsquo;&eacute;cran&nbsp;:
         <b>s&rsquo;il y a un objet &agrave; vendre &agrave; l&rsquo;&eacute;cran, c&rsquo;est un produit&nbsp;; sinon, c&rsquo;est un film de marque.</b>
-        <b>UGC</b>&nbsp;: 1 personnage qui parle face cam&eacute;ra (voix + synchro labiale) et 1 lieu r&eacute;el <b>inclus</b>.</p></div><div class="q"><div class="lab">Ce qu’il faut créer</div><div class="opts" id="opts"></div><p class="hint">Vous avez déjà le concept ou le script&nbsp;? Ne cochez rien&nbsp;: on part de ce que vous apportez. Tarifs valables jusqu’à 50&nbsp;s.</p></div></div></details><details class="st" id="st2"><summary><span class="n">2</span><span class="t">Personnages &amp; décors</span><span class="r" id="r2">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div id="vbuild"></div><p class="hint" id="inclnote" hidden></p><p class="hint">Personnage : casting, tenue &amp; mise en scène <b>inclus</b>. Pour réserver un visage à votre marque, voir <b>Exclusivité</b> dans la section Personnages.</p></div><div class="q"><div class="lab">Options personnage</div><div class="opts" id="perso"></div></div></div></details><details class="st" id="st3"><summary><span class="n">3</span><span class="t">Rythme &amp; effets</span><span class="r" id="r3">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div class="lab">Rythme</div><div class="opts cards" id="pace"></div><p class="hint">Vous ne savez pas encore&nbsp;? Gardez &laquo;&nbsp;classique&nbsp;&raquo;. On en parle ensemble, et le devis
+        <b>UGC</b>&nbsp;: 1 personnage qui parle face cam&eacute;ra (voix + synchro labiale) et 1 lieu r&eacute;el <b>inclus</b>.</p></div><div class="q"><div class="lab">Options du film</div><div class="opts cards film" id="opts"></div></div></div></details><details class="st" id="st2"><summary><span class="n">2</span><span class="t">Personnages &amp; décors</span><span class="r" id="r2">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div id="vbuild"></div><p class="hint" id="inclnote" hidden></p><p class="hint">Personnage : casting, tenue &amp; mise en scène <b>inclus</b>. Pour réserver un visage à votre marque, voir <b>Exclusivité</b> dans la section Personnages.</p></div><div class="q"><div class="lab">Options personnage</div><div class="opts" id="perso"></div></div></div></details><details class="st" id="st3"><summary><span class="n">3</span><span class="t">Rythme &amp; effets</span><span class="r" id="r3">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div class="lab">Rythme</div><div class="opts cards" id="pace"></div><p class="hint">Vous ne savez pas encore&nbsp;? Gardez &laquo;&nbsp;classique&nbsp;&raquo;. On en parle ensemble, et le devis
         s&rsquo;ajuste si le film part sur un autre rythme.</p></div><div class="q"><div class="lab">Effets &amp; transformations</div><div class="opts" id="fx"></div><p class="hint"><b>Motion transfer</b> : vous fournissez la vidéo source et le mouvement est transféré sur le personnage ou le décor IA. Prise de vue non incluse.</p></div></div></details><details class="st" id="st4"><summary><span class="n">4</span><span class="t">Son &amp; finitions</span><span class="r" id="r4">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div class="opts" id="son"></div></div></div></details><details class="st" id="st5"><summary><span class="n">5</span><span class="t">Production &amp; livraison</span><span class="r" id="r5">—</span><span class="chev"></span></summary><div class="stin"><div class="q"><div class="lab">Résolution</div><div class="opts" id="res"></div><p class="hint">Le supplément de résolution s’applique au tarif vidéo uniquement.</p></div><div class="q"><div id="qtyopts"></div></div><div class="q"><div class="opts" id="urg"></div><p class="hint">Urgence : livraison sous 72 h, +40 % sur la vidéo (estimation).</p></div></div></details></div>
 </div>
 
@@ -576,8 +583,8 @@ const FX={
 };
 const SON={
   voix:{label:'Voix off IA (FR/EN/ES)',price:100,des:true},
-  musique:{label:'Musique & sound design',price:150,des:true},
-  endcard:{label:'Carte de fin — logo animé + signature sonore',price:150},
+  musique:{label:'Musique instrumentale & sound design (licence commerciale incluse)',price:[150,150,200,250,250]},
+  endcard:{label:'Carte de fin — logo animé + signature sonore',price:200},
   soustitres:{label:'Sous-titres',price:75},
 };
 const PERSO={
@@ -586,10 +593,14 @@ const PERSO={
   exclu:{label:'Exclusivité du mannequin — réservé à votre marque, 12 mois',price:500},
 };
 const OPTS={
-  storyboard:{label:'Storyboard — validation avant production',price:150,des:true},
-  concept:{label:'Concept \u2014 l\u2019id\u00e9e du film',price:200,des:true},
-  script:{label:'Script \u2014 le film \u00e9crit, plan par plan',price:200,des:true},
+  concept:{label:'Concept créatif de votre film',price:500},
+  direction:{label:'Direction artistique de votre concept',price:300},
+  script:{label:'Script',price:[200,200,300,400,400]},
+  storyboard:{label:'Storyboard',price:[200,200,200,250,250]},
 };
+const EXCLUSIF={concept:'direction',direction:'concept'};   // un seul des deux
+// prix fixe, ou un prix par duree (15, 20, 30, 40, 50 s)
+function prix(v){return Array.isArray(v.price)?v.price[state.dur]:v.price;}
 const IMMO={p:[300,400,500],imgs:[5,7,10],musique:50,perso:150,embellissement:25,staging:75};
 const IMG_ENV=50;   // un environnement, pour un lot d'images
 const IMAGES={
@@ -606,7 +617,7 @@ function chips(elId,obj,group){
   const el=document.getElementById(elId);
   Object.entries(obj).forEach(([k,v])=>{
     el.insertAdjacentHTML('beforeend',
-      `<label class="opt" data-g="${group}" data-k="${k}"><input type="checkbox"> ${v.label} <span class="pr">${v.des?'dès ':''}+${v.price} €</span></label>`);
+      `<label class="opt" data-g="${group}" data-k="${k}"><input type="checkbox"> ${v.label} <span class="pr">${v.des?'dès ':''}+${prix(v)} €</span></label>`);
   });
 }
 document.getElementById('base').innerHTML=
@@ -625,7 +636,11 @@ const re=document.getElementById('res');
 Object.entries(RES).forEach(([k,v])=>re.insertAdjacentHTML('beforeend',`<label class="opt${k==='720'?' on':''}" data-g="res" data-k="${k}"><input type="radio" name="res" ${k==='720'?'checked':''}>${v.label}</label>`));
 const st=document.getElementById('style');
 STYLES.forEach((s,i)=>st.insertAdjacentHTML('beforeend',`<label class="opt" data-g="style" data-k="${i}"><input type="radio" name="style">${s}</label>`));
-chips('fx',FX,'fx'); chips('son',SON,'son'); chips('perso',PERSO,'perso'); chips('opts',OPTS,'opt');
+chips('fx',FX,'fx'); chips('son',SON,'son'); chips('perso',PERSO,'perso');
+document.getElementById('opts').innerHTML=Object.entries(OPTS).map(([k,v])=>
+  `<label class="opt" data-g="opt" data-k="${k}"><input type="checkbox"><b>${v.label}</b><span class="pr">+${prix(v)} €</span></label>`).join('');
+function majPrix(){[['son',SON],['opt',OPTS]].forEach(([g,obj])=>Object.entries(obj).forEach(([k,v])=>{
+  if(Array.isArray(v.price)) document.querySelector(`label.opt[data-g="${g}"][data-k="${k}"] .pr`).textContent='+'+prix(v)+' €';}));}
 document.getElementById('qtyopts').innerHTML=
   `<div class="qtyrow"><span>Tour de r&eacute;vision suppl&eacute;mentaire <span class="pr">150 € / tour</span></span><input type="number" min="0" value="0" id="revq" oninput="setRev(this.value)"></div>`+
   `<div class="hint"><b>2 r&eacute;visions incluses</b> dans chaque prestation &mdash; au-del&agrave;, facturation selon le bar&egrave;me ci-dessus.<br>
@@ -675,7 +690,10 @@ document.querySelectorAll('label.opt').forEach(l=>{
     if(g==='immoDur'){state.immoDur=+k;single('immoDur',l);}
     if(g==='fx'||g==='son'||g==='perso'||g==='opt'){
       const box=l.querySelector('input');
-      setTimeout(()=>{const bag=g==='opt'?'opts':g;state[bag][k]=box.checked;l.classList.toggle('on',box.checked);calc();},0);}
+      setTimeout(()=>{const bag=g==='opt'?'opts':g;state[bag][k]=box.checked;l.classList.toggle('on',box.checked);
+        if(g==='opt'&&box.checked&&EXCLUSIF[k]){const o=document.querySelector(`label.opt[data-g="opt"][data-k="${EXCLUSIF[k]}"]`);
+          state.opts[EXCLUSIF[k]]=false;o.querySelector('input').checked=false;o.classList.remove('on');}
+        calc();},0);}
     if(g==='urg'){const box=l.querySelector('input');setTimeout(()=>{state.urgence=box.checked;l.classList.toggle('on',box.checked);calc();},0);}
     if(g==='immoPerso'){const box=l.querySelector('input');setTimeout(()=>{state.immoPerso=box.checked;l.classList.toggle('on',box.checked);calc();},0);}
     if(g==='immoMus'){const box=l.querySelector('input');setTimeout(()=>{state.immoMus=box.checked;l.classList.toggle('on',box.checked);calc();},0);}
@@ -701,6 +719,7 @@ function markDur(){const s=document.getElementById('durslider');if(s)s.value=sta
 function setImmoQty(k,v){state[k]=Math.max(0,parseInt(v)||0);calc();}
 
 function calc(){
+  majPrix();
   const lines=[]; let total=0; let vt=0;
   if(state.tab==='video' && state.dur!==null && state.base!==null){
     const rm=RES[state.res].mult;
@@ -710,7 +729,7 @@ function calc(){
     const charc=state.chars*CHAR_PRICE;
     const facec=state.faces*FACE_PRICE;
     const sub=base+extraProd+envc+charc+facec;
-    let vid=Math.round(sub*rm);
+    let vid=Math.round(sub+base*(rm-1));   // resolution : sur le tarif video uniquement
     lines.push([(state.base==='D'?`Film de marque · ${VDURS[state.dur]}`:state.base==='C'?`UGC — face caméra · ${VDURS[state.dur]}`:state.base==='B'?`Produit + un personnage · ${VDURS[state.dur]}`:`Produit · ${VDURS[state.dur]}`),base]);
     if(envc>0) lines.push([`Environnements × ${state.envs}`,envc]);
     if(charc>0) lines.push([`Personnages suppl\u00e9mentaires × ${state.chars}`,charc]);
@@ -728,9 +747,9 @@ function calc(){
   }
   if(state.tab==='video'){
   [['fx',FX],['son',SON],['perso',PERSO]].forEach(([bag,obj])=>{
-    Object.keys(obj).forEach(k=>{if(state[bag][k]){lines.push([obj[k].label,obj[k].price]);total+=obj[k].price;vt+=obj[k].price;}});
+    Object.keys(obj).forEach(k=>{if(state[bag][k]){const p=prix(obj[k]);lines.push([obj[k].label,p]);total+=p;vt+=p;}});
   });
-  Object.keys(OPTS).forEach(k=>{if(state.opts[k]){lines.push([OPTS[k].label,OPTS[k].price]);total+=OPTS[k].price;vt+=OPTS[k].price;}});
+  Object.keys(OPTS).forEach(k=>{if(state.opts[k]){const p=prix(OPTS[k]);lines.push([OPTS[k].label,p]);total+=p;vt+=p;}});
   lines.push(['Deux tours de révision',0]);
   if(state.revision>0){const r=state.revision*150;lines.push([`Révisions supplémentaires × ${state.revision}`,r]);total+=r;vt+=r;}
   }
@@ -884,7 +903,7 @@ requestAnimationFrame(draw);
   function rDepart(){
     var p=[];
     if(state.base) p.push(M.base[state.base]);
-    var a=['storyboard','concept','script'].filter(function(k){return state.opts[k]});
+    var a=['concept','direction','script','storyboard'].filter(function(k){return state.opts[k]}).map(function(k){return k==='direction'?'direction artistique':k});
     if(a.length) p.push(a.join(', '));
     return p.length? p.join(' · ') : M.aChoisir;
   }
